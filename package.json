@@ -1,0 +1,54 @@
+{
+  "name": "img-compress",
+  "version": "2.0.0",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "test:watch": "vitest",
+    "start": "node bin/img-compress.js --help",
+    "help": "node bin/img-compress.js --help",
+    "help:webp": "node bin/webp-anim-compress.js --help",
+    "dryrun:webp": "node bin/img-compress.js tests/assets/机器人待机.webp -o out.webp --dry-run",
+    "dryrun:gif": "node bin/img-compress.js tests/assets/anim.gif -o out.webp --dry-run",
+    "test:images": "node tests/run-tests.js",
+    "migrate:assets": "node scripts/migrate-assets.mjs",
+    "setup:tools": "node scripts/setup-tools.mjs",
+    "clean:test": "node -e \"const fs=require('fs'); const p=['.x.webp','out.webp','compressed.webp']; for(const f of p){try{fs.rmSync(f,{force:true})}catch{}}\""
+  },
+  "keywords": [
+    "image",
+    "compress",
+    "webp",
+    "gif",
+    "jpg",
+    "png",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "description": "通用图片压缩 CLI：支持 jpg/png/bmp/gif/webp（动静态），依赖项目本地或 npm 工具。",
+  "bin": {
+    "img-compress": "bin/img-compress.js",
+    "webp-anim-compress": "bin/webp-anim-compress.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.5.0",
+    "cli-progress": "^3.12.0",
+    "commander": "^11.1.0",
+    "sharp": "^0.33.4"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.9",
+    "cwebp-bin": "^8.0.0",
+    "dwebp-bin": "^2.0.1",
+    "gif2webp-bin": "^5.0.0",
+    "gifsicle": "^7.0.1",
+    "vitest": "^2.1.9",
+    "webpmux-bin": "^1.0.0"
+  }
+}

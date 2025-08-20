@@ -1,0 +1,29 @@
+# Node
+node_modules/
+
+# Coverage
+coverage/
+
+# Test temp outputs
+.vitest*
+tests/.tmp/
+out.webp
+compressed.webp
+.x.webp
+
+# OS / IDE
+.DS_Store
+.idea/
+.tmp/
+*.log
+
+# Tests: ignore temp/derived files under tests/
+tests/.tmp/
+tests/**/.DS_Store
+tests/**/*.out
+tests/**/*.actual
+
+# Local tools downloaded for offline use
+.tools/
+
+
