@@ -142,6 +142,8 @@ async function compressAnimatedWebP(options) {
       if (lossless) {
         args.push('-lossless');
       } else {
+        // 只有非无损模式才应用preset和其他质量相关参数
+        /* c8 ignore next */ if (preset && typeof preset === 'string') args.push('-preset', preset);
         args.push('-q', String(quality), '-m', String(method));
         if (autoFilter) args.push('-af');
         if (sharpYUV) args.push('-sharp_yuv');
@@ -149,7 +151,6 @@ async function compressAnimatedWebP(options) {
           args.push('-alpha_q', String(Math.max(0, Math.min(100, Math.floor(alphaQuality)))));
         }
       }
-  /* c8 ignore next */ if (preset && typeof preset === 'string') args.push('-preset', preset);
   /* c8 ignore next */ if (multithread) args.push('-mt');
       args.push('-metadata', keepMetadata ? 'all' : 'none');
       args.push('-o', outputPath);
